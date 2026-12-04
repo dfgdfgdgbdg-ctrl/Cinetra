@@ -1,0 +1,6 @@
+{
+  "name": "Cinetra",
+  "description": "Premium dark-mode VOD and Live TV streaming platform for Android Phones, Tablets, and Android TV with English, French, and Arabic RTL support.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
