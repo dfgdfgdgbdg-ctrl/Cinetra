@@ -1,0 +1,55 @@
+name: Android APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-release-apk:
+    name: Build signed release APK
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Create temporary release signing key
+        shell: bash
+        run: |
+          keytool -genkeypair -v \
+            -keystore "$RUNNER_TEMP/cinetra-release.jks" \
+            -storepass "$KEYSTORE_PASSWORD" \
+            -keypass "$KEY_PASSWORD" \
+            -alias upload \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -dname "CN=Cinetra CI, OU=Android, O=Cinetra, L=Batna, ST=Batna, C=DZ"
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.CI_KEYSTORE_PASSWORD || 'CinetraTemporaryBuildKey2026' }}
+          KEY_PASSWORD: ${{ secrets.CI_KEY_PASSWORD || 'CinetraTemporaryBuildKey2026' }}
+
+      - name: Build release APK
+        run: ./gradlew --no-daemon :app:assembleRelease
+        env:
+          KEYSTORE_PATH: ${{ runner.temp }}/cinetra-release.jks
+          STORE_PASSWORD: ${{ secrets.CI_KEYSTORE_PASSWORD || 'CinetraTemporaryBuildKey2026' }}
+          KEY_PASSWORD: ${{ secrets.CI_KEY_PASSWORD || 'CinetraTemporaryBuildKey2026' }}
+
+      - name: Upload release APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Cinetra-release-apk
+          path: app/build/outputs/apk/release/*.apk
+          if-no-files-found: error
+          retention-days: 14
