@@ -27,14 +27,14 @@ import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ViewList
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Favorite
-import androidx.compose.material.icons.filled.FavoriteBorder
-import androidx.compose.material.icons.filled.GridView
-import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.filled.Schedule
-import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.automirrored.rounded.ViewList
+import androidx.compose.material.icons.rounded.CalendarMonth
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.Favorite
+import androidx.compose.material.icons.rounded.FavoriteBorder
+import androidx.compose.material.icons.rounded.GridView
+import androidx.compose.material.icons.rounded.PlayArrow
+import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
@@ -172,9 +172,9 @@ fun LiveTvScreen(
 
             SingleChoiceSegmentedButtonRow {
                 val modes = listOf(
-                    Triple(LiveTvLayoutMode.GRID, Icons.Filled.GridView, strings.viewGrid),
-                    Triple(LiveTvLayoutMode.LIST, Icons.AutoMirrored.Filled.ViewList, strings.viewList),
-                    Triple(LiveTvLayoutMode.EPG, Icons.Filled.Schedule, strings.viewEpg)
+                    Triple(LiveTvLayoutMode.GRID, Icons.Rounded.GridView, strings.viewGrid),
+                    Triple(LiveTvLayoutMode.LIST, Icons.AutoMirrored.Rounded.ViewList, strings.viewList),
+                    Triple(LiveTvLayoutMode.EPG, Icons.Rounded.CalendarMonth, strings.viewEpg)
                 )
                 modes.forEachIndexed { index, (mode, icon, label) ->
                     SegmentedButton(
@@ -205,12 +205,12 @@ fun LiveTvScreen(
             onValueChange = { searchQuery = it },
             placeholder = { Text(strings.searchChannelsPlaceholder, color = TextSecondary) },
             leadingIcon = {
-                Icon(Icons.Filled.Search, contentDescription = null, tint = CrimsonPrimary)
+                Icon(Icons.Rounded.Search, contentDescription = null, tint = CrimsonPrimary)
             },
             trailingIcon = {
                 if (searchQuery.isNotEmpty()) {
                     IconButton(onClick = { searchQuery = "" }) {
-                        Icon(Icons.Filled.Close, contentDescription = strings.clearSearch, tint = TextPrimary)
+                        Icon(Icons.Rounded.Close, contentDescription = strings.clearSearch, tint = TextPrimary)
                     }
                 }
             },
@@ -264,7 +264,7 @@ fun LiveTvScreen(
                     },
                     leadingIcon = {
                         Icon(
-                            imageVector = Icons.Filled.Favorite,
+                            imageVector = Icons.Rounded.Favorite,
                             contentDescription = null,
                             modifier = Modifier.size(16.dp)
                         )
@@ -465,7 +465,7 @@ private fun LiveChannelListRow(
                 modifier = Modifier.minimumInteractiveComponentSize()
             ) {
                 Icon(
-                    imageVector = if (isFavorite) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder,
+                    imageVector = if (isFavorite) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder,
                     contentDescription = strings.favoritesCategory,
                     tint = if (isFavorite) CrimsonPrimary else TextSecondary
                 )
@@ -478,7 +478,7 @@ private fun LiveChannelListRow(
                     .background(CrimsonPrimary),
                 contentAlignment = Alignment.Center
             ) {
-                Icon(Icons.Filled.PlayArrow, contentDescription = strings.watchNow, tint = TextPrimary)
+                Icon(Icons.Rounded.PlayArrow, contentDescription = strings.watchNow, tint = TextPrimary)
             }
         }
     }
@@ -545,7 +545,7 @@ private fun EpgChannelRow(
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     IconButton(onClick = onToggleFavorite) {
                         Icon(
-                            imageVector = if (isFavorite) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder,
+                            imageVector = if (isFavorite) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder,
                             contentDescription = strings.favoritesCategory,
                             tint = if (isFavorite) CrimsonPrimary else TextSecondary
                         )
@@ -561,7 +561,7 @@ private fun EpgChannelRow(
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(4.dp)
                         ) {
-                            Icon(Icons.Filled.PlayArrow, contentDescription = null, tint = TextPrimary, modifier = Modifier.size(16.dp))
+                            Icon(Icons.Rounded.PlayArrow, contentDescription = null, tint = TextPrimary, modifier = Modifier.size(16.dp))
                             Text(strings.watchNow, style = MaterialTheme.typography.labelMedium, color = TextPrimary)
                         }
                     }

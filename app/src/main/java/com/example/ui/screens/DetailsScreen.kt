@@ -29,11 +29,11 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Bookmark
-import androidx.compose.material.icons.filled.BookmarkBorder
-import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.filled.Star
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.rounded.Bookmark
+import androidx.compose.material.icons.rounded.BookmarkBorder
+import androidx.compose.material.icons.rounded.PlayArrow
+import androidx.compose.material.icons.rounded.Star
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.AssistChipDefaults
 import androidx.compose.material3.Button
@@ -157,7 +157,7 @@ fun DetailsScreen(
                         .testTag("details_back_button")
                 ) {
                     Icon(
-                        imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                        imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
                         contentDescription = strings.closeAction,
                         tint = TextPrimary
                     )
@@ -214,7 +214,7 @@ fun DetailsScreen(
                                 .padding(horizontal = 8.dp, vertical = 4.dp)
                         ) {
                             Icon(
-                                imageVector = Icons.Filled.Star,
+                                imageVector = Icons.Rounded.Star,
                                 contentDescription = null,
                                 tint = CinemaGold,
                                 modifier = Modifier.size(14.dp)
@@ -297,7 +297,7 @@ fun DetailsScreen(
                         .minimumInteractiveComponentSize()
                         .testTag("details_play_button")
                 ) {
-                    Icon(Icons.Filled.PlayArrow, contentDescription = null)
+                    Icon(Icons.Rounded.PlayArrow, contentDescription = null)
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(
                         text = if (hasResume) strings.resumeAction else strings.playAction,
@@ -321,7 +321,7 @@ fun DetailsScreen(
                         .testTag("details_watchlist_button")
                 ) {
                     Icon(
-                        imageVector = if (isInWatchlist) Icons.Filled.Bookmark else Icons.Filled.BookmarkBorder,
+                        imageVector = if (isInWatchlist) Icons.Rounded.Bookmark else Icons.Rounded.BookmarkBorder,
                         contentDescription = null
                     )
                     Spacer(modifier = Modifier.width(6.dp))
@@ -493,7 +493,7 @@ private fun EpisodeRowCard(
                             contentAlignment = Alignment.Center
                         ) {
                             Icon(
-                                imageVector = Icons.Filled.PlayArrow,
+                                imageVector = Icons.Rounded.PlayArrow,
                                 contentDescription = strings.playAction,
                                 tint = TextPrimary,
                                 modifier = Modifier.size(20.dp)

@@ -3,6 +3,7 @@ package com.example.ui.components
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.infiniteRepeatable
@@ -12,13 +13,11 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
@@ -28,6 +27,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
@@ -36,32 +36,29 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowForward
-import androidx.compose.material.icons.filled.Bookmark
-import androidx.compose.material.icons.filled.BookmarkBorder
-import androidx.compose.material.icons.filled.Favorite
-import androidx.compose.material.icons.filled.FavoriteBorder
-import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.LiveTv
-import androidx.compose.material.icons.filled.Movie
-import androidx.compose.material.icons.filled.Person
-import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.filled.Search
-import androidx.compose.material.icons.filled.Star
-import androidx.compose.material.icons.filled.Tv
+import androidx.compose.material.icons.automirrored.rounded.ArrowForward
+import androidx.compose.material.icons.outlined.AccountCircle
 import androidx.compose.material.icons.outlined.Home
-import androidx.compose.material.icons.outlined.LiveTv
 import androidx.compose.material.icons.outlined.Movie
-import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material.icons.outlined.Search
-import androidx.compose.material.icons.outlined.Tv
+import androidx.compose.material.icons.outlined.Sensors
+import androidx.compose.material.icons.outlined.VideoLibrary
+import androidx.compose.material.icons.rounded.AccountCircle
+import androidx.compose.material.icons.rounded.Bookmark
+import androidx.compose.material.icons.rounded.BookmarkBorder
+import androidx.compose.material.icons.rounded.Favorite
+import androidx.compose.material.icons.rounded.FavoriteBorder
+import androidx.compose.material.icons.rounded.Home
+import androidx.compose.material.icons.rounded.Movie
+import androidx.compose.material.icons.rounded.PlayArrow
+import androidx.compose.material.icons.rounded.Search
+import androidx.compose.material.icons.rounded.Sensors
+import androidx.compose.material.icons.rounded.Star
+import androidx.compose.material.icons.rounded.VideoLibrary
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
-import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -80,8 +77,10 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
@@ -185,7 +184,7 @@ fun CinetraAsyncImage(
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
-                        imageVector = Icons.Filled.Movie,
+                        imageVector = Icons.Rounded.Movie,
                         contentDescription = null,
                         tint = TextMuted,
                         modifier = Modifier.size(36.dp)
@@ -244,7 +243,7 @@ fun CinetraSectionHeader(
                 )
                 Spacer(modifier = Modifier.width(4.dp))
                 Icon(
-                    imageVector = Icons.AutoMirrored.Filled.ArrowForward,
+                    imageVector = Icons.AutoMirrored.Rounded.ArrowForward,
                     contentDescription = actionLabel,
                     tint = CrimsonPrimary,
                     modifier = Modifier.size(16.dp)
@@ -333,7 +332,7 @@ fun CinetraPosterCard(
                     horizontalArrangement = Arrangement.spacedBy(3.dp)
                 ) {
                     Icon(
-                        imageVector = Icons.Filled.Star,
+                        imageVector = Icons.Rounded.Star,
                         contentDescription = null,
                         tint = CinemaGold,
                         modifier = Modifier.size(12.dp)
@@ -363,7 +362,7 @@ fun CinetraPosterCard(
                             contentAlignment = Alignment.Center
                         ) {
                             Icon(
-                                imageVector = if (isInWatchlist) Icons.Filled.Bookmark else Icons.Filled.BookmarkBorder,
+                                imageVector = if (isInWatchlist) Icons.Rounded.Bookmark else Icons.Rounded.BookmarkBorder,
                                 contentDescription = if (isInWatchlist) strings.removeFromWatchlist else strings.addToWatchlist,
                                 tint = if (isInWatchlist) CinemaGold else TextPrimary,
                                 modifier = Modifier.size(16.dp)
@@ -548,7 +547,7 @@ fun CinetraLiveChannelCard(
                         modifier = Modifier.minimumInteractiveComponentSize()
                     ) {
                         Icon(
-                            imageVector = if (isFavorite) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder,
+                            imageVector = if (isFavorite) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder,
                             contentDescription = strings.favoritesCategory,
                             tint = if (isFavorite) CrimsonPrimary else TextPrimary,
                             modifier = Modifier.size(20.dp)
@@ -615,7 +614,7 @@ fun CinetraLiveChannelCard(
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Icon(
-                        imageVector = Icons.Filled.PlayArrow,
+                        imageVector = Icons.Rounded.PlayArrow,
                         contentDescription = strings.watchNow,
                         tint = CinemaGold,
                         modifier = Modifier.size(18.dp)
@@ -640,20 +639,75 @@ private data class NavItemSpec(
     val label: String,
     val selectedIcon: ImageVector,
     val unselectedIcon: ImageVector,
-    val testTag: String
+    val testTag: String,
+    val showLiveIndicator: Boolean = false
 )
 
 @Composable
 private fun rememberNavItems(): List<NavItemSpec> {
     val strings = LocalAppStrings.current
     return listOf(
-        NavItemSpec(MainNavTab.HOME, strings.navHome, Icons.Filled.Home, Icons.Outlined.Home, "nav_home"),
-        NavItemSpec(MainNavTab.SEARCH, strings.navSearch, Icons.Filled.Search, Icons.Outlined.Search, "nav_search"),
-        NavItemSpec(MainNavTab.LIVE_TV, strings.navLiveTv, Icons.Filled.LiveTv, Icons.Outlined.LiveTv, "nav_live_tv"),
-        NavItemSpec(MainNavTab.MOVIES, strings.navMovies, Icons.Filled.Movie, Icons.Outlined.Movie, "nav_movies"),
-        NavItemSpec(MainNavTab.SERIES, strings.navSeries, Icons.Filled.Tv, Icons.Outlined.Tv, "nav_series"),
-        NavItemSpec(MainNavTab.PROFILE, strings.navProfile, Icons.Filled.Person, Icons.Outlined.Person, "nav_profile")
+        NavItemSpec(MainNavTab.HOME, strings.navHome, Icons.Rounded.Home, Icons.Outlined.Home, "nav_home"),
+        NavItemSpec(MainNavTab.SEARCH, strings.navSearch, Icons.Rounded.Search, Icons.Outlined.Search, "nav_search"),
+        NavItemSpec(
+            tab = MainNavTab.LIVE_TV,
+            label = strings.navLiveTv,
+            selectedIcon = Icons.Rounded.Sensors,
+            unselectedIcon = Icons.Outlined.Sensors,
+            testTag = "nav_live_tv",
+            showLiveIndicator = true
+        ),
+        NavItemSpec(MainNavTab.MOVIES, strings.navMovies, Icons.Rounded.Movie, Icons.Outlined.Movie, "nav_movies"),
+        NavItemSpec(MainNavTab.SERIES, strings.navSeries, Icons.Rounded.VideoLibrary, Icons.Outlined.VideoLibrary, "nav_series"),
+        NavItemSpec(MainNavTab.PROFILE, strings.navProfile, Icons.Rounded.AccountCircle, Icons.Outlined.AccountCircle, "nav_profile")
     )
+}
+
+@Composable
+private fun NavTabIcon(
+    item: NavItemSpec,
+    selected: Boolean,
+    tint: Color,
+    iconSize: Dp,
+    scale: Float = 1f
+) {
+    val livePulse = if (item.showLiveIndicator) {
+        val infiniteTransition = rememberInfiniteTransition(label = "navLivePulse")
+        val alpha by infiniteTransition.animateFloat(
+            initialValue = 1f,
+            targetValue = 0.35f,
+            animationSpec = infiniteRepeatable(
+                animation = tween(900),
+                repeatMode = RepeatMode.Reverse
+            ),
+            label = "navLiveDot"
+        )
+        alpha
+    } else 1f
+
+    Box(contentAlignment = Alignment.Center) {
+        Icon(
+            imageVector = if (selected) item.selectedIcon else item.unselectedIcon,
+            contentDescription = item.label,
+            tint = tint,
+            modifier = Modifier
+                .size(iconSize)
+                .scale(scale)
+        )
+        if (item.showLiveIndicator) {
+            Box(
+                modifier = Modifier
+                    .align(Alignment.TopEnd)
+                    .offset(x = 3.dp, y = (-2).dp)
+                    .size(7.dp)
+                    .clip(CircleShape)
+                    .background(ObsidianBg)
+                    .padding(1.2.dp)
+                    .clip(CircleShape)
+                    .background(LiveEmerald.copy(alpha = livePulse))
+            )
+        }
+    }
 }
 
 @Composable
@@ -663,42 +717,149 @@ fun CinetraBottomBar(
     modifier: Modifier = Modifier
 ) {
     val navItems = rememberNavItems()
-    NavigationBar(
+    val haptic = LocalHapticFeedback.current
+
+    Box(
         modifier = modifier
             .fillMaxWidth()
-            .windowInsetsPadding(WindowInsets.navigationBars),
-        containerColor = CharcoalSurface.copy(alpha = 0.96f),
-        contentColor = TextPrimary,
-        tonalElevation = 8.dp
-    ) {
-        navItems.forEach { item ->
-            val selected = currentTab == item.tab
-            NavigationBarItem(
-                selected = selected,
-                onClick = { onSelectTab(item.tab) },
-                modifier = Modifier.testTag(item.testTag),
-                icon = {
-                    Icon(
-                        imageVector = if (selected) item.selectedIcon else item.unselectedIcon,
-                        contentDescription = item.label
+            .background(
+                Brush.verticalGradient(
+                    colors = listOf(
+                        Color.Transparent,
+                        ObsidianBg.copy(alpha = 0.85f),
+                        ObsidianBg
                     )
-                },
-                label = {
-                    Text(
-                        text = item.label,
-                        style = MaterialTheme.typography.labelSmall,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                },
-                colors = NavigationBarItemDefaults.colors(
-                    selectedIconColor = CrimsonPrimary,
-                    selectedTextColor = CrimsonPrimary,
-                    indicatorColor = CrimsonPrimary.copy(alpha = 0.16f),
-                    unselectedIconColor = TextSecondary,
-                    unselectedTextColor = TextSecondary
                 )
             )
+            .windowInsetsPadding(WindowInsets.navigationBars)
+            .padding(horizontal = 8.dp, vertical = 8.dp)
+    ) {
+        Surface(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(28.dp),
+            color = CharcoalElevated.copy(alpha = 0.94f),
+            tonalElevation = 10.dp,
+            shadowElevation = 16.dp,
+            border = BorderStroke(
+                width = 1.dp,
+                brush = Brush.linearGradient(
+                    colors = listOf(
+                        SubtleBorder.copy(alpha = 0.9f),
+                        CrimsonPrimary.copy(alpha = 0.38f),
+                        CinemaGold.copy(alpha = 0.22f),
+                        SubtleBorder.copy(alpha = 0.85f)
+                    )
+                )
+            )
+        ) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 4.dp, vertical = 5.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(2.dp)
+            ) {
+                navItems.forEach { item ->
+                    val selected = currentTab == item.tab
+                    val itemWeight by animateFloatAsState(
+                        targetValue = if (selected) 1.45f else 0.91f,
+                        animationSpec = spring(dampingRatio = 0.78f, stiffness = 420f),
+                        label = "navWeight_${item.tab.name}"
+                    )
+                    val iconScale by animateFloatAsState(
+                        targetValue = if (selected) 1.12f else 1f,
+                        animationSpec = spring(dampingRatio = 0.6f, stiffness = 460f),
+                        label = "navScale_${item.tab.name}"
+                    )
+                    val containerColor by animateColorAsState(
+                        targetValue = if (selected) CrimsonPrimary.copy(alpha = 0.22f) else Color.Transparent,
+                        animationSpec = tween(220),
+                        label = "navBg_${item.tab.name}"
+                    )
+                    val iconTint by animateColorAsState(
+                        targetValue = if (selected) CrimsonPrimary else TextSecondary,
+                        animationSpec = tween(220),
+                        label = "navIcon_${item.tab.name}"
+                    )
+                    val labelColor by animateColorAsState(
+                        targetValue = if (selected) TextPrimary else TextMuted,
+                        animationSpec = tween(220),
+                        label = "navLabel_${item.tab.name}"
+                    )
+
+                    Surface(
+                        modifier = Modifier
+                            .weight(itemWeight)
+                            .height(54.dp)
+                            .clip(RoundedCornerShape(22.dp))
+                            .clickable {
+                                if (!selected) {
+                                    haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                    onSelectTab(item.tab)
+                                }
+                            }
+                            .testTag(item.testTag),
+                        shape = RoundedCornerShape(22.dp),
+                        color = containerColor,
+                        border = if (selected) {
+                            BorderStroke(1.dp, CrimsonPrimary.copy(alpha = 0.45f))
+                        } else null
+                    ) {
+                        val indicatorWidth by animateDpAsState(
+                            targetValue = if (selected) 24.dp else 0.dp,
+                            animationSpec = spring(dampingRatio = 0.75f, stiffness = 450f),
+                            label = "navIndicator_${item.tab.name}"
+                        )
+                        Box(
+                            modifier = Modifier.fillMaxSize(),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            if (indicatorWidth > 0.dp) {
+                                Box(
+                                    modifier = Modifier
+                                        .align(Alignment.TopCenter)
+                                        .padding(top = 2.dp)
+                                        .width(indicatorWidth)
+                                        .height(2.5.dp)
+                                        .clip(CircleShape)
+                                        .background(
+                                            Brush.horizontalGradient(
+                                                listOf(CrimsonPrimary, CinemaGold)
+                                            )
+                                        )
+                                )
+                            }
+
+                            Column(
+                                modifier = Modifier.padding(horizontal = 4.dp, vertical = 4.dp),
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                                verticalArrangement = Arrangement.Center
+                            ) {
+                                NavTabIcon(
+                                    item = item,
+                                    selected = selected,
+                                    tint = iconTint,
+                                    iconSize = 21.dp,
+                                    scale = iconScale
+                                )
+                                Spacer(modifier = Modifier.height(2.dp))
+                                Text(
+                                    text = item.label,
+                                    style = MaterialTheme.typography.labelSmall.copy(
+                                        fontSize = if (selected) 10.5.sp else 9.5.sp,
+                                        fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                                        letterSpacing = 0.1.sp
+                                    ),
+                                    color = labelColor,
+                                    maxLines = 1,
+                                    softWrap = false,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                            }
+                        }
+                    }
+                }
+            }
         }
     }
 }
@@ -712,20 +873,40 @@ fun CinetraTvSidebar(
 ) {
     val navItems = rememberNavItems()
     val strings = LocalAppStrings.current
+    val haptic = LocalHapticFeedback.current
 
     Surface(
         modifier = modifier
             .fillMaxHeight()
-            .width(if (isExpandedTv) 220.dp else 88.dp)
+            .width(if (isExpandedTv) 232.dp else 94.dp)
             .windowInsetsPadding(WindowInsets.statusBars)
             .windowInsetsPadding(WindowInsets.navigationBars),
         color = CharcoalSurface,
-        border = BorderStroke(1.dp, SubtleBorder.copy(alpha = 0.6f))
+        tonalElevation = 6.dp,
+        border = BorderStroke(
+            width = 1.dp,
+            brush = Brush.verticalGradient(
+                colors = listOf(
+                    SubtleBorder.copy(alpha = 0.7f),
+                    CrimsonPrimary.copy(alpha = 0.25f),
+                    SubtleBorder.copy(alpha = 0.5f)
+                )
+            )
+        )
     ) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(vertical = 20.dp, horizontal = 12.dp),
+                .background(
+                    Brush.verticalGradient(
+                        colors = listOf(
+                            CharcoalElevated.copy(alpha = 0.45f),
+                            CharcoalSurface,
+                            ObsidianBg.copy(alpha = 0.96f)
+                        )
+                    )
+                )
+                .padding(vertical = 20.dp, horizontal = 10.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             Row(
@@ -733,15 +914,19 @@ fun CinetraTvSidebar(
                 horizontalArrangement = if (isExpandedTv) Arrangement.Start else Arrangement.Center,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 8.dp, vertical = 12.dp)
+                    .padding(horizontal = 8.dp, vertical = 10.dp)
             ) {
-                Image(
-                    painter = painterResource(id = R.drawable.ic_cinetra_mark_1796405206966),
-                    contentDescription = strings.appName,
-                    modifier = Modifier
-                        .size(38.dp)
-                        .clip(RoundedCornerShape(10.dp))
-                )
+                Surface(
+                    shape = RoundedCornerShape(12.dp),
+                    border = BorderStroke(1.dp, CrimsonPrimary.copy(alpha = 0.45f)),
+                    color = CharcoalElevated
+                ) {
+                    Image(
+                        painter = painterResource(id = R.drawable.ic_cinetra_mark_1796405206966),
+                        contentDescription = strings.appName,
+                        modifier = Modifier.size(40.dp)
+                    )
+                }
                 if (isExpandedTv) {
                     Spacer(modifier = Modifier.width(12.dp))
                     Text(
@@ -753,50 +938,136 @@ fun CinetraTvSidebar(
                 }
             }
 
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(6.dp))
 
             navItems.forEach { item ->
                 val selected = currentTab == item.tab
                 var focused by remember { mutableStateOf(false) }
-                val bgColor = when {
-                    selected -> CrimsonPrimary.copy(alpha = 0.2f)
-                    focused -> CharcoalHighest
-                    else -> Color.Transparent
+
+                val scale by animateFloatAsState(
+                    targetValue = if (focused) 1.03f else 1f,
+                    animationSpec = spring(dampingRatio = 0.75f, stiffness = 420f),
+                    label = "railScale_${item.tab.name}"
+                )
+                val bgColor by animateColorAsState(
+                    targetValue = when {
+                        selected -> CrimsonPrimary.copy(alpha = 0.20f)
+                        focused -> CharcoalHighest
+                        else -> Color.Transparent
+                    },
+                    animationSpec = tween(200),
+                    label = "railBg_${item.tab.name}"
+                )
+                val iconTint by animateColorAsState(
+                    targetValue = when {
+                        selected -> CrimsonPrimary
+                        focused -> TextPrimary
+                        else -> TextSecondary
+                    },
+                    animationSpec = tween(200),
+                    label = "railTint_${item.tab.name}"
+                )
+
+                val border = when {
+                    focused -> BorderStroke(2.dp, CrimsonPrimary)
+                    selected -> BorderStroke(1.dp, CrimsonPrimary.copy(alpha = 0.42f))
+                    else -> null
                 }
-                val border = if (focused) BorderStroke(2.dp, CrimsonPrimary) else null
 
                 Surface(
                     modifier = Modifier
                         .fillMaxWidth()
+                        .scale(scale)
                         .minimumInteractiveComponentSize()
                         .onFocusChanged { focused = it.isFocused }
                         .focusable()
-                        .clip(RoundedCornerShape(14.dp))
-                        .clickable { onSelectTab(item.tab) }
+                        .clip(RoundedCornerShape(16.dp))
+                        .clickable {
+                            if (!selected) {
+                                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                onSelectTab(item.tab)
+                            }
+                        }
                         .testTag(item.testTag),
-                    shape = RoundedCornerShape(14.dp),
+                    shape = RoundedCornerShape(16.dp),
                     color = bgColor,
                     border = border
                 ) {
-                    Row(
-                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = if (isExpandedTv) Arrangement.Start else Arrangement.Center
-                    ) {
-                        Icon(
-                            imageVector = if (selected) item.selectedIcon else item.unselectedIcon,
-                            contentDescription = item.label,
-                            tint = if (selected || focused) CrimsonPrimary else TextSecondary
-                        )
-                        if (isExpandedTv) {
+                    if (isExpandedTv) {
+                        Row(
+                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 12.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Box(
+                                modifier = Modifier
+                                    .width(3.5.dp)
+                                    .height(22.dp)
+                                    .clip(CircleShape)
+                                    .background(
+                                        if (selected) {
+                                            Brush.verticalGradient(listOf(CrimsonPrimary, CinemaGold))
+                                        } else {
+                                            Brush.verticalGradient(listOf(Color.Transparent, Color.Transparent))
+                                        }
+                                    )
+                            )
+                            Spacer(modifier = Modifier.width(10.dp))
+                            NavTabIcon(
+                                item = item,
+                                selected = selected,
+                                tint = iconTint,
+                                iconSize = 22.dp
+                            )
                             Spacer(modifier = Modifier.width(14.dp))
                             Text(
                                 text = item.label,
                                 style = MaterialTheme.typography.labelLarge,
+                                fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
                                 color = if (selected || focused) TextPrimary else TextSecondary,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis
                             )
+                        }
+                    } else {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(vertical = 10.dp, horizontal = 4.dp),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            if (selected) {
+                                Box(
+                                    modifier = Modifier
+                                        .align(Alignment.CenterStart)
+                                        .width(3.dp)
+                                        .height(24.dp)
+                                        .clip(CircleShape)
+                                        .background(
+                                            Brush.verticalGradient(listOf(CrimsonPrimary, CinemaGold))
+                                        )
+                                )
+                            }
+                            Column(
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                                verticalArrangement = Arrangement.spacedBy(3.dp)
+                            ) {
+                                NavTabIcon(
+                                    item = item,
+                                    selected = selected,
+                                    tint = iconTint,
+                                    iconSize = 22.dp
+                                )
+                                Text(
+                                    text = item.label,
+                                    style = MaterialTheme.typography.labelSmall.copy(
+                                        fontSize = 10.sp,
+                                        fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium
+                                    ),
+                                    color = if (selected || focused) TextPrimary else TextMuted,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                            }
                         }
                     }
                 }

@@ -24,17 +24,17 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Bookmark
-import androidx.compose.material.icons.filled.ChevronRight
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.DeleteForever
-import androidx.compose.material.icons.filled.Description
-import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.History
-import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.Language
-import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.filled.PrivacyTip
+import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
+import androidx.compose.material.icons.rounded.Bookmark
+import androidx.compose.material.icons.rounded.DeleteForever
+import androidx.compose.material.icons.rounded.DeleteOutline
+import androidx.compose.material.icons.rounded.Description
+import androidx.compose.material.icons.rounded.Edit
+import androidx.compose.material.icons.rounded.History
+import androidx.compose.material.icons.rounded.Info
+import androidx.compose.material.icons.rounded.PlayArrow
+import androidx.compose.material.icons.rounded.Shield
+import androidx.compose.material.icons.rounded.Translate
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -182,7 +182,7 @@ fun ProfileScreen(
                                 .testTag("edit_name_button")
                         ) {
                             Icon(
-                                imageVector = Icons.Filled.Edit,
+                                imageVector = Icons.Rounded.Edit,
                                 contentDescription = strings.editName,
                                 tint = CinemaGold
                             )
@@ -210,7 +210,7 @@ fun ProfileScreen(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
-                        Icon(Icons.Filled.Language, contentDescription = null, tint = CrimsonPrimary)
+                        Icon(Icons.Rounded.Translate, contentDescription = null, tint = CrimsonPrimary)
                         Text(
                             text = strings.languageLabel,
                             style = MaterialTheme.typography.titleMedium,
@@ -262,14 +262,14 @@ fun ProfileScreen(
                     selected = selectedLibraryTab == 0,
                     onClick = { selectedLibraryTab = 0 },
                     text = { Text(strings.watchlistTitle) },
-                    icon = { Icon(Icons.Filled.Bookmark, contentDescription = null) },
+                    icon = { Icon(Icons.Rounded.Bookmark, contentDescription = null) },
                     modifier = Modifier.testTag("profile_tab_watchlist")
                 )
                 Tab(
                     selected = selectedLibraryTab == 1,
                     onClick = { selectedLibraryTab = 1 },
                     text = { Text(strings.watchHistoryTitle) },
-                    icon = { Icon(Icons.Filled.History, contentDescription = null) },
+                    icon = { Icon(Icons.Rounded.History, contentDescription = null) },
                     modifier = Modifier.testTag("profile_tab_history")
                 )
             }
@@ -317,7 +317,7 @@ fun ProfileScreen(
                             onClick = { showClearHistoryDialog = true },
                             modifier = Modifier.testTag("clear_history_button")
                         ) {
-                            Icon(Icons.Filled.Delete, contentDescription = null, tint = ErrorRed, modifier = Modifier.size(18.dp))
+                            Icon(Icons.Rounded.DeleteOutline, contentDescription = null, tint = ErrorRed, modifier = Modifier.size(18.dp))
                             Spacer(modifier = Modifier.width(6.dp))
                             Text(strings.clearHistory, color = ErrorRed)
                         }
@@ -355,7 +355,7 @@ fun ProfileScreen(
                 ) {
                     Column {
                         ProfileActionRow(
-                            icon = Icons.Filled.Info,
+                            icon = Icons.Rounded.Info,
                             title = strings.aboutApp,
                             subtitle = strings.versionLabel,
                             onClick = {
@@ -364,7 +364,7 @@ fun ProfileScreen(
                             }
                         )
                         ProfileActionRow(
-                            icon = Icons.Filled.PrivacyTip,
+                            icon = Icons.Rounded.Shield,
                             title = strings.privacyPolicy,
                             onClick = {
                                 infoDialogTitle = strings.privacyPolicy
@@ -372,7 +372,7 @@ fun ProfileScreen(
                             }
                         )
                         ProfileActionRow(
-                            icon = Icons.Filled.Description,
+                            icon = Icons.Rounded.Description,
                             title = strings.termsConditions,
                             onClick = {
                                 infoDialogTitle = strings.termsConditions
@@ -380,7 +380,7 @@ fun ProfileScreen(
                             }
                         )
                         ProfileActionRow(
-                            icon = Icons.Filled.DeleteForever,
+                            icon = Icons.Rounded.DeleteForever,
                             title = strings.clearLocalData,
                             tint = ErrorRed,
                             onClick = { showClearAllDialog = true },
@@ -603,7 +603,7 @@ private fun WatchlistRowCard(
                 onClick = onRemove,
                 modifier = Modifier.minimumInteractiveComponentSize()
             ) {
-                Icon(Icons.Filled.Delete, contentDescription = strings.removeAction, tint = ErrorRed)
+                Icon(Icons.Rounded.DeleteOutline, contentDescription = strings.removeAction, tint = ErrorRed)
             }
         }
     }
@@ -653,7 +653,7 @@ private fun WatchHistoryRowCard(
                             .background(ObsidianBg.copy(alpha = 0.35f)),
                         contentAlignment = Alignment.Center
                     ) {
-                        Icon(Icons.Filled.PlayArrow, contentDescription = strings.resumeAction, tint = TextPrimary)
+                        Icon(Icons.Rounded.PlayArrow, contentDescription = strings.resumeAction, tint = TextPrimary)
                     }
                 }
 
@@ -683,7 +683,7 @@ private fun WatchHistoryRowCard(
                     onClick = onRemove,
                     modifier = Modifier.minimumInteractiveComponentSize()
                 ) {
-                    Icon(Icons.Filled.Delete, contentDescription = strings.removeAction, tint = ErrorRed)
+                    Icon(Icons.Rounded.DeleteOutline, contentDescription = strings.removeAction, tint = ErrorRed)
                 }
             }
             LinearProgressIndicator(
@@ -724,6 +724,6 @@ private fun ProfileActionRow(
                 Text(text = subtitle, style = MaterialTheme.typography.bodySmall, color = TextMuted)
             }
         }
-        Icon(Icons.Filled.ChevronRight, contentDescription = null, tint = TextMuted)
+        Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, contentDescription = null, tint = TextMuted)
     }
 }
